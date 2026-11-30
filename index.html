@@ -170,7 +170,7 @@ function toggleLanguage() {
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
   } from "./supabase-config.js";
-
+console.log("SUPABASE URL IN USE:", SUPABASE_URL);
   const eventfaceSupabase = createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
