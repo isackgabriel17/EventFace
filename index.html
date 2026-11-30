@@ -177,7 +177,18 @@ function toggleLanguage() {
   );
 
   window.eventfaceSupabase = eventfaceSupabase;
-  console.log("EVENTFACE connected to Supabase");
+  const { data, error } = await eventfaceSupabase
+  .from("events")
+  .select("id")
+  .limit(1);
+
+console.log("EVENTFACE TEST:", error ? error.message : "SUPABASE CONNECTION OK");
+  const statusBox = document.createElement("p");
+statusBox.textContent = error
+  ? "Supabase Error: " + error.message
+  : "EVENTFACE: SUPABASE CONNECTION OK";
+statusBox.style.cssText = "padding:12px;background:#fff3cd;color:#111;text-align:center;";
+document.body.appendChild(statusBox);
 </script>
 </body>
 </html>
