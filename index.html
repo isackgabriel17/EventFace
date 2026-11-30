@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#650b19">
+  <title>EVENTFACE | Your events. Your success.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #171717;
+      line-height: 1.6;
+    }
+    header {
+      background: #fff;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+    .logo { font-size: 25px; font-weight: 900; color: #650b19; }
+    .logo span { color: #171717; }
+    .lang {
+      border: 1px solid #650b19;
+      background: white;
+      color: #650b19;
+      padding: 9px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(135deg, #650b19, #29050c);
+      color: white;
+      text-align: center;
+      padding: 95px 20px;
+    }
+    .hero h1 { font-size: clamp(35px, 7vw, 62px); line-height: 1.15; }
+    .hero p { margin: 20px auto 28px; max-width: 600px; color: #f1dfe2; }
+    .btn {
+      display: inline-block;
+      background: white;
+      color: #650b19;
+      padding: 13px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section { padding: 65px 7%; text-align: center; }
+    section h2 { color: #650b19; margin-bottom: 12px; font-size: 30px; }
+    .intro { max-width: 650px; margin: auto; color: #666; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 35px;
+    }
+    .item {
+      padding: 25px 12px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      font-weight: bold;
+      background: #fff;
+    }
+    .item b { display: block; font-size: 28px; margin-bottom: 8px; }
+    .features { background: #faf7f7; }
+    footer {
+      background: #171717;
+      color: white;
+      padding: 28px 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+    footer span { color: #e7b7c0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">E<span>VENTFACE</span></div>
+  <button class="lang" onclick="toggleLanguage()" id="language">Kiswahili</button>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 id="headline">Your events.<br>Your success.</h1>
+    <p id="description">
+      A smarter way to organize events, manage invitations
+      and welcome your guests.
+    </p>
+    <a href="#events" class="btn" id="explore">Explore EVENTFACE</a>
+  </div>
+
+  <section id="events">
+    <h2 id="eventTitle">One platform. Every occasion.</h2>
+    <p class="intro" id="eventIntro">
+      Manage different occasions with one powerful event management platform.
+    </p>
+
+    <div class="grid">
+      <div class="item"><b>💍</b>Weddings</div>
+      <div class="item"><b>🤝</b>Send-offs</div>
+      <div class="item"><b>💐</b>Engagements</div>
+      <div class="item"><b>🎉</b>Birthdays</div>
+      <div class="item"><b>🎂</b>Anniversaries</div>
+      <div class="item"><b>🎓</b>Graduations</div>
+      <div class="item"><b>🍽️</b>Kitchen Parties</div>
+      <div class="item"><b>⛪</b>Church Events</div>
+      <div class="item"><b>🏢</b>Corporate Events</div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2 id="featureTitle">Everything in one place</h2>
+    <p class="intro" id="featureIntro">
+      Invitations, guest management, QR verification and event reporting.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">E<span>VENTFACE</span></div>
+  <p>Your events. Your success.</p>
+  <p>© 2026 EVENTFACE. All rights reserved.</p>
+</footer>
+
+<script>
+let swahili = false;
+
+function toggleLanguage() {
+  swahili = !swahili;
+
+  document.getElementById("language").textContent =
+    swahili ? "English" : "Kiswahili";
+
+  document.getElementById("headline").innerHTML =
+    swahili ? "Matukio yako.<br>Mafanikio yako." :
+    "Your events.<br>Your success.";
+
+  document.getElementById("description").textContent =
+    swahili
+    ? "Njia rahisi na ya kisasa ya kusimamia matukio, mialiko na wageni wako."
+    : "A smarter way to organize events, manage invitations and welcome your guests.";
+
+  document.getElementById("explore").textContent =
+    swahili ? "Gundua EVENTFACE" : "Explore EVENTFACE";
+
+  document.getElementById("eventTitle").textContent =
+    swahili ? "Jukwaa moja. Kila tukio." : "One platform. Every occasion.";
+
+  document.getElementById("eventIntro").textContent =
+    swahili
+    ? "Simamia matukio mbalimbali kupitia mfumo mmoja wa kisasa."
+    : "Manage different occasions with one powerful event management platform.";
+
+  document.getElementById("featureTitle").textContent =
+    swahili ? "Kila kitu sehemu moja" : "Everything in one place";
+
+  document.getElementById("featureIntro").textContent =
+    swahili
+    ? "Mialiko, usimamizi wa wageni, uthibitishaji wa QR na ripoti za matukio."
+    : "Invitations, guest management, QR verification and event reporting.";
+}
+</script>
+
+</body>
+</html>
