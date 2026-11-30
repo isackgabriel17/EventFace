@@ -175,7 +175,12 @@ console.log("SUPABASE URL IN USE:", SUPABASE_URL);
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
   );
-
+console.log(
+  "KEY LOADED:",
+  Boolean(SUPABASE_PUBLISHABLE_KEY),
+  "KEY LENGTH:",
+  SUPABASE_PUBLISHABLE_KEY?.length
+);
   window.eventfaceSupabase = eventfaceSupabase;
   const { data, error } = await eventfaceSupabase
   .from("events")
