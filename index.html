@@ -164,6 +164,20 @@ function toggleLanguage() {
     : "Invitations, guest management, QR verification and event reporting.";
 }
 </script>
+<script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+  import {
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  } from "./supabase-config.js";
 
+  const eventfaceSupabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  window.eventfaceSupabase = eventfaceSupabase;
+  console.log("EVENTFACE connected to Supabase");
+</script>
 </body>
 </html>
