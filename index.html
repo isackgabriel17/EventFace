@@ -195,5 +195,97 @@ statusBox.textContent = error
 statusBox.style.cssText = "padding:12px;background:#fff3cd;color:#111;text-align:center;";
 document.body.appendChild(statusBox);
 </script>
+
+<!-- EVENTFACE LOGIN -->
+<section id="eventface-login" style="
+  max-width:420px;
+  margin:40px auto;
+  padding:28px;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:16px;
+  box-shadow:0 5px 25px rgba(0,0,0,.08);
+  font-family:Arial,sans-serif;
+">
+  <div style="text-align:center;">
+    <h1 style="color:#650b19;margin-bottom:5px;">EVENTFACE</h1>
+    <p style="color:#666;">Your events. Your success.</p>
+    <h2>Sign In</h2>
+    <p>Ingia kwenye akaunti yako</p>
+  </div>
+
+  <form id="eventface-login-form">
+    <label>Email address</label>
+    <input
+      id="ef-email"
+      type="email"
+      placeholder="Enter your email"
+      required
+      style="width:100%;padding:13px;margin:8px 0 18px;box-sizing:border-box;"
+    >
+
+    <label>Password</label>
+    <input
+      id="ef-password"
+      type="password"
+      placeholder="Enter your password"
+      required
+      style="width:100%;padding:13px;margin:8px 0 18px;box-sizing:border-box;"
+    >
+
+    <button
+      id="ef-login-button"
+      type="submit"
+      style="width:100%;padding:14px;background:#650b19;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold;"
+    >
+      LOGIN
+    </button>
+
+    <p id="ef-login-message" style="text-align:center;margin-top:15px;"></p>
+  </form>
+</section>
+
+<script type="module">
+const loginForm = document.getElementById("eventface-login-form");
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("ef-email").value.trim();
+  const password = document.getElementById("ef-password").value;
+  const button = document.getElementById("ef-login-button");
+  const message = document.getElementById("ef-login-message");
+
+  const supabase = window.eventfaceSupabase;
+
+  if (!supabase) {
+    message.textContent = "Connection error. Please refresh.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+  message.textContent = "";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  button.disabled = false;
+  button.textContent = "LOGIN";
+
+  if (error) {
+    message.style.color = "#b00020";
+    message.textContent = error.message;
+    return;
+  }
+
+  message.style.color = "green";
+  message.textContent = "Login successful! Welcome to EVENTFACE.";
+});
+</script>
+<!-- END EVENTFACE LOGIN -->
+  
 </body>
 </html>
