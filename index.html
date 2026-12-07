@@ -281,9 +281,21 @@ loginForm.addEventListener("submit", async function(event) {
     return;
   }
 
-  message.style.color = "green";
-  message.textContent = "Login successful! Welcome to EVENTFACE.";
-});
+  const { data: admin, error: adminError } = await supabase
+  .from("platform_admins")
+  .select("role")
+  .eq("user_id", data.user.id)
+  .maybeSingle();
+
+if (adminError || !admin || admin.role !== "super_admin") {
+  await supabase.auth.signOut();
+  message.style.color = "#b00020";
+  message.textContent = "Huna ruhusa ya Super Admin.";
+  return;
+}
+
+message.style.color = "green";
+message.textContent = "Karibu Super Admin wa EVENTFACE!";
 </script>
 <!-- END EVENTFACE LOGIN -->
   
