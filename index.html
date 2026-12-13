@@ -81,21 +81,31 @@
 <header>
   <div class="logo">E<span>VENTFACE</span></div>
   <button class="lang" onclick="toggleLanguage()" id="language">Kiswahili</button>
-</header>
+try {
+  const { data: admin, error: adminError } = await supabase
+    .from("platform_admins")
+    .select("role")
+    .eq("user_id", data.user.id)
+    .maybeSingle();
 
-<main>
-  <div class="hero">
-    <h1 id="headline">Your events.<br>Your success.</h1>
-    <p id="description">
-      A smarter way to organize events, manage invitations
-      and welcome your guests.
-    </p>
-    <a href="#events" class="btn" id="explore">Explore EVENTFACE</a>
-  </div>
+  if (adminError) {
+    throw adminError;
+  }
 
-  <section id="events">
-    <h2 id="eventTitle">One platform. Every occasion.</h2>
-    <p class="intro" id="eventIntro">
+  if (!admin || admin.role !== "super_admin") {
+    await supabase.auth.signOut();
+    message.style.color = "#b00020";
+    message.textContent = "Huna ruhusa ya Super Admin.";
+    return;
+  }
+
+  message.style.color = "green";
+  message.textContent = "Karibu Super Admin wa EVENTFACE!";
+
+} catch (err) {
+  message.style.color = "#b00020";
+  message.textContent = "Hitilafu: " + err.message;
+}
       Manage different occasions with one powerful event management platform.
     </p>
 
