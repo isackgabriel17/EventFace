@@ -275,10 +275,21 @@ loginForm.addEventListener("submit", async function(event) {
   .eq("user_id", data.user.id)
   .maybeSingle();
 
-if (adminError || !admin || admin.role !== "super_admin") {
-  await supabase.auth.signOut();
+if (adminError) {
   message.style.color = "#b00020";
-  message.textContent = "Huna ruhusa ya Super Admin.";
+  message.textContent = "Admin lookup error: " + adminError.message;
+  return;
+}
+
+if (!admin) {
+  message.style.color = "#b00020";
+  message.textContent = "Admin record not found.";
+  return;
+}
+
+if (admin.role !== "super_admin") {
+  message.style.color = "#b00020";
+  message.textContent = "Role found: " + admin.role;
   return;
 }
 
