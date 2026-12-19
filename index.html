@@ -175,6 +175,18 @@ console.log(
   SUPABASE_PUBLISHABLE_KEY?.length
 );
   window.eventfaceSupabase = eventfaceSupabase;
+  async function loadEventCount() {
+  const { count, error } = await eventfaceSupabase
+    .from("events")
+    .select("*", { count: "exact", head: true });
+
+  if (error) {
+    console.error("Event count error:", error.message);
+    return;
+  }
+
+  document.getElementById("total-events").textContent = count ?? 0;
+  }
 </script>
 
 <!-- EVENTFACE LOGIN -->
