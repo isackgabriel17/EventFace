@@ -175,7 +175,7 @@ console.log(
   SUPABASE_PUBLISHABLE_KEY?.length
 );
   window.eventfaceSupabase = eventfaceSupabase;
-  async function loadEventCount() {
+  window.loadEventCount = async function() {
   const { count, error } = await eventfaceSupabase
     .from("events")
     .select("*", { count: "exact", head: true });
@@ -375,7 +375,7 @@ message.textContent = "Karibu Super Admin wa EVENTFACE!";
   document.getElementById("eventface-login").style.display = "none";
 document.getElementById("eventface-dashboard").style.display = "block";
   document.getElementById("event-management").style.display = "block";
-loadEventCount();
+window.loadEventCount();
 });
 </script>
 <!-- END EVENTFACE LOGIN -->
